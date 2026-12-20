@@ -5,14 +5,15 @@ This study examines how many distribution centers (DCs) an Australian retailer s
 Python 3.12, numpy 2.5.4, pandas 3.0.6, scipy 1.18.1 (HiGHS bundled in SciPy), matplotlib 3.11, openpyxl 3.1.5. Exact versions of every run are saved in results/environment.json.
 
 ## Inputs (never modified)
-Research_Project_Data.xlsx (same folder as the script). Candidate_Locations.xlsx is optional (cross-check only).
+Research_Project_Data.xlsx (same folder as the script)
+Candidate_Locations.xlsx is optional (cross-check only).
 
 ## One entry point
-python 3_experiment.py --stage all          # validate + run + extensions + report (~6-8 min on 1 CPU)
+python 3_experiment.py --stage all        # validate + run + extensions + report (~6-8 min on 1 CPU)
 python 3_experiment.py --stage validate
 python 3_experiment.py --stage run --scenarios S0 S3
-python 3_experiment.py --stage extensions   # X1, X2 curve-neutral extension (not in the 54 mandatory runs)
-python 3_experiment.py --stage report       # merge -> runs_all.csv, tables, figures (reads saved CSV only)
+python 3_experiment.py --stage extensions # X1, X2 curve-neutral extension (not in the 54 mandatory runs)
+python 3_experiment.py --stage report     # merge -> runs_all.csv, tables, figures (reads saved CSV only)
 
 ## Outputs
 processed/branch_demand.csv, processed/candidates.csv results/runs_all.csv (54 mandatory runs), runs_all_with_stretch.csv (+42 heuristic stretch runs), facilities.csv, assignments.csv, validation_log.csv, environment.json, table_.csv, heuristic_ablation_S0.csv, heuristic_stretch_S1_S7.csv, stretch_fullcand_heuristic_S0.csv, diagnostic_.csv, extension_curve_neutral.csv, figures/fig1..fig6.
